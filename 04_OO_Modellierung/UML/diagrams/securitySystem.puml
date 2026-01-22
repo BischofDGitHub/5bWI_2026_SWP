@@ -1,0 +1,57 @@
+@startuml
+
+' ==== Interfaces ====
+interface Lockable {
+    +isLocked() : bool
+    +lock() : void
+    +unlock() : void
+}
+
+interface Securable {
+    ' Common interface for objects that can be checked by SecurityService
+}
+
+' ==== Classes ====
+class SecurityService {
+    +checkSecurity(object: Securable) : string
+}
+
+class Door {
+    -locked : bool
+    +isLocked() : bool
+    +lock() : void
+    +unlock() : void
+}
+
+class Window {
+    -locked : bool
+    +isLocked() : bool
+    +lock() : void
+    +unlock() : void
+}
+
+class Car {
+    -doors : Door[]
+    +areAllDoorsLocked() : bool
+}
+
+class House {
+    -windows : Window[]
+    -doors : Door[]
+    +isFullySecured() : bool
+}
+
+' ==== Relationships ====
+SecurityService ..> Securable : checks
+
+Door ..|> Lockable
+Window ..|> Lockable
+
+Car ..|> Securable
+House ..|> Securable
+
+Car --> Door : has *
+House --> Door : has *
+House --> Window : has *
+
+@enduml

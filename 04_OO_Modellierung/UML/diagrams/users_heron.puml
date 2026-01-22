@@ -1,0 +1,19 @@
+@startuml Users_and_Heron_Servers
+left to right direction
+
+actor "Users" as Users
+actor "Heron Servers" as HeronServers
+
+rectangle "Heron" {
+  (Submit Job) as SubmitJob
+  (View Status) as ViewStatus
+  (Receive Results) as ReceiveResults
+}
+
+Users --> SubmitJob
+Users --> ViewStatus
+HeronServers --> SubmitJob
+HeronServers --> ReceiveResults
+HeronServers --> ViewStatus
+
+@enduml

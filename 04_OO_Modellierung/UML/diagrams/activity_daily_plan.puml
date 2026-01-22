@@ -1,0 +1,30 @@
+@startuml
+title Weekend Activity Plan
+
+start
+:Wake up;
+
+if (Is it warm?) then (yes)
+  if (Are friends available?) then (yes)
+    :Go to beach;
+    :Play volleyball;
+    :Eat ice cream;
+  else (no)
+    :Go for a bike ride;
+    :Read in park;
+  endif
+else (no)
+  if (Is there a good movie?) then (yes)
+    :Go to cinema;
+    :Eat popcorn;
+  else (no)
+    :Stay home;
+    :Play video games;
+    :Order pizza;
+  endif
+endif
+
+:End day;
+stop
+
+@enduml
